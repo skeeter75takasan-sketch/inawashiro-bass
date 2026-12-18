@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>猪苗代湖 Bass Log Ver.0.7</title>
+  <title>猪苗代湖 Bass Log Ver.0.8</title>
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -68,17 +68,17 @@
     }
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 7px;
       margin-bottom: 12px;
     }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px;
+      padding: 10px 6px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -93,6 +93,12 @@
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #e2e8f0;
     }
     .form-group { margin-bottom: 12px; }
     label {
@@ -130,6 +136,28 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
+    }
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .month-cell {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px;
+    }
+    .month-cell label {
+      font-size: 11px;
+      margin-bottom: 3px;
+      color: #cbd5e1;
+    }
+    .month-cell input {
+      padding: 6px 8px;
+      font-size: 15px;
+      text-align: right;
     }
     .photo-box {
       border: 2px dashed var(--border);
@@ -219,14 +247,49 @@
       cursor: pointer;
       font-weight: 700;
     }
-    .list-toolbar {
+    .btn-danger-outline {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 9px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+    .ext-link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ext-link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ext-link-btn span {
+      color: var(--info);
+      font-size: 12px;
+    }
+    .recalc-panel {
       display: flex;
       gap: 8px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-top: 8px;
     }
-    .list-toolbar input {
+    .recalc-panel select {
       flex: 1;
+      padding: 8px 10px;
+      font-size: 14px;
     }
     .record-item {
       background: var(--card);
@@ -349,7 +412,7 @@
 <body>
 
 <header>
-  <h1>🎣 猪苗代湖 Bass Log <span class="badge">Ver.0.7</span></h1>
+  <h1>🎣 猪苗代湖 Bass Log <span class="badge">Ver.0.8</span></h1>
   <div id="syncStatus" class="sync-status">接続待機中</div>
 </header>
 
@@ -357,6 +420,7 @@
   <div class="tabs">
     <button id="tabFormBtn" class="tab-btn active" onclick="switchTab('form')">＋ 釣果登録</button>
     <button id="tabListBtn" class="tab-btn" onclick="switchTab('list')">📋 釣果一覧 (<span id="countBadge">0</span>)</button>
+    <button id="tabSettingsBtn" class="tab-btn" onclick="switchTab('settings')">⚙️ 設定</button>
   </div>
 
   <!-- 登録フォーム -->
@@ -430,7 +494,7 @@
 
       <div class="row-2">
         <div class="form-group">
-          <label>水位補正 (m) <span class="label-hint">（月別＋雨量自動/手動調整）</span></label>
+          <label>水位補正 (m) <span class="label-hint">（設定タブの月別＋雨量/手動）</span></label>
           <input type="number" id="waterOffset" step="0.1" placeholder="例: -0.3 / +0.2" inputmode="decimal" oninput="recalcDepthOnly()" />
         </div>
         <div class="form-group">
@@ -503,14 +567,65 @@
     </div>
 
     <div class="card" style="padding:10px;">
-      <div class="list-toolbar">
-        <input type="text" id="searchInput" placeholder="🔍 ポイント・ルアー・メモで絞り込み..." oninput="renderList()" />
-        <button id="recalcAllBtn" type="button" class="btn-auto" onclick="recalcAllRecords()" style="white-space:nowrap; padding:10px 12px;">🔄 全件 水深再計算</button>
+      <input type="text" id="searchInput" placeholder="🔍 ポイント・ルアー・メモで絞り込み..." oninput="renderList()" />
+      <div class="recalc-panel">
+        <select id="recalcYearSelect">
+          <option value="ALL">全年度（過去すべて）</option>
+        </select>
+        <button id="recalcExecBtn" type="button" class="btn-auto" onclick="recalcBySelectedYear()" style="white-space:nowrap; padding:10px 12px;">🔄 水深再計算を実行</button>
       </div>
-      <div id="recalcProgress" style="font-size:12px; color:var(--info); display:none; margin-top:4px;"></div>
+      <div id="recalcProgress" style="font-size:12px; color:var(--info); display:none; margin-top:6px;"></div>
     </div>
 
     <div id="recordsContainer"></div>
+  </div>
+
+  <!-- 設定表示 -->
+  <div id="settingsView" class="hidden">
+    <div class="card">
+      <div class="card-title">📏 月別水位オフセット設定 (m)</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+        基準水位からの補正値です（プラスで深く、マイナスで浅く計算）。<br>
+        特定年度を保存している場合はその年度の設定を優先し、未設定の年度は <strong>ALL（全年度共通）</strong> を使います。
+      </div>
+
+      <div class="form-group">
+        <label>編集する対象年度</label>
+        <select id="settingsYearSelect" onchange="loadSettingsYearInputs()">
+          <option value="ALL">ALL（全年度共通・デフォルト）</option>
+        </select>
+      </div>
+
+      <div id="settingsYearStatus" style="font-size:12px; color:var(--info); margin-bottom:8px;"></div>
+
+      <div id="monthOffsetGrid" class="month-grid"></div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="saveOffsetSettings()">💾 この年度の設定を保存</button>
+        <button id="resetYearBtn" type="button" class="btn-danger-outline" onclick="resetOffsetSettings()">🔄 デフォルトに戻す / 年度個別設定を削除</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📚 過去の答え合わせ用リンク（公的資料）</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        過去の水位・降水量・等深線を確認して、月別オフセットを調整するときに便利です（別タブで開きます）。
+      </div>
+      <div class="ext-link-list">
+        <a class="ext-link-btn" href="https://www1.river.go.jp/" target="_blank" rel="noopener">
+          <div>💧 国土交通省 水文水質データベース</div>
+          <span>開く ↗</span>
+        </a>
+        <a class="ext-link-btn" href="https://www.data.jma.go.jp/stats/etrn/index.php" target="_blank" rel="noopener">
+          <div>🌧️ 気象庁 過去の気象データ検索</div>
+          <span>開く ↗</span>
+        </a>
+        <a class="ext-link-btn" href="https://maps.gsi.go.jp/#12/37.475000/140.095000/&base=std&ls=std%7Clake1&blend=0&disp=11&lcd=lake1&vs=c1g1j0h0k0l0u0t0z0r0s0m0f1" target="_blank" rel="noopener">
+          <div>🗺️ 国土地理院 地理院地図（猪苗代湖 湖沼図）</div>
+          <span>開く ↗</span>
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -520,24 +635,15 @@
   const CLOUDINARY_UPLOAD_PRESET = "inawashiro_bass";
   const SUPABASE_URL = "https://ffozgqnsxyoyywlivfdx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP";
+  const STORAGE_KEY_OFFSETS = "inawashiro_monthly_offsets_v1";
   // ====================================
 
   const INAWASHIRO_CENTER = [37.475, 140.095];
 
-  // 月別デフォルト水位オフセット(m)（1〜12月：灌漑・融雪・貯水サイクルの基準目安）
-  const MONTHLY_LEVEL_OFFSET = {
-    1: 0.0,
-    2: 0.0,
-    3: 0.1,
-    4: 0.2,
-    5: 0.1,
-    6: -0.2,
-    7: -0.3,
-    8: -0.3,
-    9: -0.1,
-    10: 0.0,
-    11: 0.0,
-    12: 0.0
+  // デフォルトの月別水位オフセット(m)（1〜12月）
+  const DEFAULT_MONTHLY_OFFSET = {
+    1: 0.0, 2: 0.0, 3: 0.1, 4: 0.2, 5: 0.1, 6: -0.2,
+    7: -0.3, 8: -0.3, 9: -0.1, 10: 0.0, 11: 0.0, 12: 0.0
   };
 
   const LAKE_SHORE_POINTS = [
@@ -563,14 +669,162 @@
   let currentLayerType = "lake";
   let tileLayers = {};
   let currentBaseDepth = null;
+  let offsetSettings = {};
 
   window.addEventListener("DOMContentLoaded", () => {
+    loadOffsetSettingsFromStorage();
+    buildMonthInputs();
+    populateSettingsYearOptions();
+    loadSettingsYearInputs();
     setNowToDateInput();
     applyMonthlyDefaultOffset();
     initLakeMap();
     fetchRecords();
   });
 
+  // ====== 月別水位オフセット設定管理 ======
+  function loadOffsetSettingsFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_OFFSETS);
+      offsetSettings = raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      offsetSettings = {};
+    }
+    if (!offsetSettings.ALL) {
+      offsetSettings.ALL = { ...DEFAULT_MONTHLY_OFFSET };
+    }
+  }
+
+  function saveOffsetSettingsToStorage() {
+    localStorage.setItem(STORAGE_KEY_OFFSETS, JSON.stringify(offsetSettings));
+  }
+
+  function getOffsetForDate(dateObj) {
+    const yearStr = String(dateObj.getFullYear());
+    const month = dateObj.getMonth() + 1;
+    if (offsetSettings[yearStr] && offsetSettings[yearStr][month] != null) {
+      return Number(offsetSettings[yearStr][month]);
+    }
+    if (offsetSettings.ALL && offsetSettings.ALL[month] != null) {
+      return Number(offsetSettings.ALL[month]);
+    }
+    return DEFAULT_MONTHLY_OFFSET[month] ?? 0;
+  }
+
+  function buildMonthInputs() {
+    const grid = document.getElementById("monthOffsetGrid");
+    let html = "";
+    for (let m = 1; m <= 12; m++) {
+      html += `
+        <div class="month-cell">
+          <label for="off_m_${m}">${m}月 (m)</label>
+          <input type="number" id="off_m_${m}" step="0.1" inputmode="decimal" />
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+
+  function populateSettingsYearOptions() {
+    const sel = document.getElementById("settingsYearSelect");
+    const prev = sel.value || "ALL";
+    const yearSet = new Set();
+    const curYear = new Date().getFullYear();
+    for (let y = curYear; y >= 2020; y--) yearSet.add(String(y));
+    recordsCache.forEach(r => {
+      const y = String(r.record_date || "").slice(0, 4);
+      if (/^\d{4}$/.test(y)) yearSet.add(y);
+    });
+    Object.keys(offsetSettings).forEach(k => {
+      if (/^\d{4}$/.test(k)) yearSet.add(k);
+    });
+    const years = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+    sel.innerHTML = `<option value="ALL">ALL（全年度共通・デフォルト）</option>` +
+      years.map(y => {
+        const hasCustom = !!offsetSettings[y];
+        return `<option value="${y}">${y}年${hasCustom ? "（個別設定あり）" : ""}</option>`;
+      }).join("");
+    if (Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function populateRecalcYearOptions() {
+    const sel = document.getElementById("recalcYearSelect");
+    const prev = sel.value || "ALL";
+    const yearCounts = {};
+    recordsCache.forEach(r => {
+      const y = String(r.record_date || "").slice(0, 4);
+      if (/^\d{4}$/.test(y)) {
+        yearCounts[y] = (yearCounts[y] || 0) + 1;
+      }
+    });
+    const years = Object.keys(yearCounts).sort((a, b) => Number(b) - Number(a));
+    sel.innerHTML = `<option value="ALL">全年度（過去すべて・${recordsCache.length}件）</option>` +
+      years.map(y => `<option value="${y}">${y}年（${yearCounts[y]}件）</option>`).join("");
+    if (Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function loadSettingsYearInputs() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    const statusEl = document.getElementById("settingsYearStatus");
+    const resetBtn = document.getElementById("resetYearBtn");
+    const src = (yr !== "ALL" && offsetSettings[yr]) ? offsetSettings[yr] : (offsetSettings.ALL || DEFAULT_MONTHLY_OFFSET);
+
+    for (let m = 1; m <= 12; m++) {
+      const val = src[m] != null ? src[m] : (DEFAULT_MONTHLY_OFFSET[m] ?? 0);
+      document.getElementById(`off_m_${m}`).value = val;
+    }
+
+    if (yr === "ALL") {
+      statusEl.textContent = "現在編集対象：ALL（全年度共通の基準値）";
+      resetBtn.textContent = "🔄 ALLを初期値に戻す";
+    } else if (offsetSettings[yr]) {
+      statusEl.textContent = `現在編集対象：${yr}年（個別設定を適用中）`;
+      resetBtn.textContent = `🗑️ ${yr}年の個別設定を削除してALLを使う`;
+    } else {
+      statusEl.textContent = `現在編集対象：${yr}年（現在はALLの値を表示中。保存すると個別設定になります）`;
+      resetBtn.textContent = `🔄 ALLの値を読み込み直す`;
+    }
+  }
+
+  function saveOffsetSettings() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    const newMap = {};
+    for (let m = 1; m <= 12; m++) {
+      const v = parseFloat(document.getElementById(`off_m_${m}`).value);
+      newMap[m] = isNaN(v) ? 0 : Math.round(v * 10) / 10;
+    }
+    offsetSettings[yr] = newMap;
+    saveOffsetSettingsToStorage();
+    populateSettingsYearOptions();
+    document.getElementById("settingsYearSelect").value = yr;
+    loadSettingsYearInputs();
+    applyMonthlyDefaultOffset();
+    alert(`✅ ${yr === "ALL" ? "ALL（全年度共通）" : yr + "年"}の月別水位オフセットを保存しました！`);
+  }
+
+  function resetOffsetSettings() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    if (yr === "ALL") {
+      if (!confirm("ALL（全年度共通）を初期値に戻しますか？")) return;
+      offsetSettings.ALL = { ...DEFAULT_MONTHLY_OFFSET };
+    } else {
+      if (offsetSettings[yr]) {
+        if (!confirm(`${yr}年の個別設定を削除し、ALL（全年度共通）を使うように戻しますか？`)) return;
+        delete offsetSettings[yr];
+      }
+    }
+    saveOffsetSettingsToStorage();
+    populateSettingsYearOptions();
+    document.getElementById("settingsYearSelect").value = yr;
+    loadSettingsYearInputs();
+    applyMonthlyDefaultOffset();
+  }
+
+  // ====== 基本UI・地図 ======
   function setNowToDateInput() {
     const now = new Date();
     now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
@@ -580,8 +834,7 @@
   function applyMonthlyDefaultOffset() {
     const dtStr = document.getElementById("recordDate").value;
     if (!dtStr) return;
-    const m = new Date(dtStr).getMonth() + 1;
-    const defOffset = MONTHLY_LEVEL_OFFSET[m] ?? 0;
+    const defOffset = getOffsetForDate(new Date(dtStr));
     document.getElementById("waterOffset").value = defOffset;
   }
 
@@ -668,14 +921,25 @@
 
   function switchTab(tab) {
     const isForm = tab === "form";
+    const isList = tab === "list";
+    const isSettings = tab === "settings";
     document.getElementById("formView").classList.toggle("hidden", !isForm);
-    document.getElementById("listView").classList.toggle("hidden", isForm);
+    document.getElementById("listView").classList.toggle("hidden", !isList);
+    document.getElementById("settingsView").classList.toggle("hidden", !isSettings);
     document.getElementById("tabFormBtn").classList.toggle("active", isForm);
-    document.getElementById("tabListBtn").classList.toggle("active", !isForm);
+    document.getElementById("tabListBtn").classList.toggle("active", isList);
+    document.getElementById("tabSettingsBtn").classList.toggle("active", isSettings);
     if (isForm && lakeMap) {
       setTimeout(() => lakeMap.invalidateSize(), 150);
     }
-    if (!isForm) renderList();
+    if (isList) {
+      populateRecalcYearOptions();
+      renderList();
+    }
+    if (isSettings) {
+      populateSettingsYearOptions();
+      loadSettingsYearInputs();
+    }
   }
 
   async function handlePhotoSelect(event) {
@@ -704,7 +968,7 @@
           document.getElementById("recordDate").value = local.toISOString().slice(0, 16);
           applyMonthlyDefaultOffset();
           dateUpdated = true;
-          msgs.push(`📅 撮影日時: ${dt.toLocaleString("ja-JP")}（${dt.getMonth() + 1}月水位オフセット適用）`);
+          msgs.push(`📅 撮影日時: ${dt.toLocaleString("ja-JP")}（${dt.getFullYear()}年${dt.getMonth() + 1}月水位オフセット適用）`);
         }
       }
 
@@ -772,7 +1036,6 @@
     return { spot: areaLabel, baseDepth: estDepth };
   }
 
-  // 指定した日時・座標から「直前3日雨量・月別オフセット・補正後水深」を計算する共通関数
   async function computeCorrectedDepth(lat, lon, dateObj) {
     const lakeEst = estimateLakeDepthAndSpot(lat, lon);
     if (!lakeEst) return null;
@@ -810,8 +1073,7 @@
       console.warn("雨量取得フォールバック:", e);
     }
 
-    const m = dateObj.getMonth() + 1;
-    const baseOffset = MONTHLY_LEVEL_OFFSET[m] ?? 0;
+    const baseOffset = getOffsetForDate(dateObj);
     let rainBoost = 0;
     if (rain3d >= 80) rainBoost = 0.3;
     else if (rain3d >= 40) rainBoost = 0.2;
@@ -829,7 +1091,6 @@
     };
   }
 
-  // 水位補正欄を手入力したときの即時水深反映
   function recalcDepthOnly() {
     const offset = parseFloat(document.getElementById("waterOffset").value) || 0;
     if (currentBaseDepth != null) {
@@ -838,7 +1099,6 @@
     }
   }
 
-  // 気象・直前雨量補正・表層水温・湖沼水水深の一括取得
   async function autoFetchEnvironment(includeRainBoost = true, baseMsgs = []) {
     const infoBox = document.getElementById("autoInfoBox");
     infoBox.style.display = "block";
@@ -859,7 +1119,6 @@
     const dateOnly = `${yyyy}-${mm}-${dd}`;
     const targetHour = targetDate.getHours();
 
-    // 1. 湖沼図ベース水深＆ポイント判定
     if (!isNaN(rawLat)) {
       const lakeEst = estimateLakeDepthAndSpot(lat, lon);
       if (lakeEst) {
@@ -871,7 +1130,6 @@
       }
     }
 
-    // 2. Open-Meteo 気象＋直前3日雨量取得
     try {
       const startObj = new Date(targetDate.getTime() - 3 * 86400000);
       const startDateOnly = `${startObj.getFullYear()}-${String(startObj.getMonth() + 1).padStart(2, "0")}-${String(startObj.getDate()).padStart(2, "0")}`;
@@ -915,8 +1173,7 @@
         const rain3d = Math.round(rains.reduce((a, b) => a + b, 0) * 10) / 10;
 
         if (includeRainBoost && !isNaN(rawLat) && estimateLakeDepthAndSpot(lat, lon)) {
-          const m = targetDate.getMonth() + 1;
-          const baseOffset = MONTHLY_LEVEL_OFFSET[m] ?? 0;
+          const baseOffset = getOffsetForDate(targetDate);
           let rainBoost = 0;
           if (rain3d >= 80) rainBoost = 0.3;
           else if (rain3d >= 40) rainBoost = 0.2;
@@ -1156,17 +1413,24 @@
     return true;
   }
 
-  // 保存済み全件の水深一括再補正
-  async function recalcAllRecords() {
-    if (recordsCache.length === 0) {
-      alert("再計算する釣果データがありません。");
-      return;
-    }
-    if (!confirm(`保存済みの釣果データ（${recordsCache.length}件）のうち、GPS付きデータの水深を最新ロジックで再計算して上書きしますか？`)) {
+  // 対象年度別 or 全件の一括再補正
+  async function recalcBySelectedYear() {
+    const targetYear = document.getElementById("recalcYearSelect").value;
+    const targets = targetYear === "ALL"
+      ? recordsCache
+      : recordsCache.filter(r => String(r.record_date || "").startsWith(targetYear));
+
+    if (targets.length === 0) {
+      alert("対象となる釣果データがありません。");
       return;
     }
 
-    const btn = document.getElementById("recalcAllBtn");
+    const label = targetYear === "ALL" ? "全年度（過去すべて）" : `${targetYear}年`;
+    if (!confirm(`${label}の釣果データ（${targets.length}件）のうち、GPS付きデータの水深を最新設定で再計算して上書きしますか？`)) {
+      return;
+    }
+
+    const btn = document.getElementById("recalcExecBtn");
     const prog = document.getElementById("recalcProgress");
     btn.disabled = true;
     prog.style.display = "block";
@@ -1175,15 +1439,15 @@
     let skippedCount = 0;
 
     try {
-      for (let i = 0; i < recordsCache.length; i++) {
-        const rec = recordsCache[i];
-        prog.textContent = `⏳ 再計算中... (${i + 1} / ${recordsCache.length}) ${rec.spot || ""}`;
+      for (let i = 0; i < targets.length; i++) {
+        const rec = targets[i];
+        prog.textContent = `⏳ [${label}] 再計算中... (${i + 1} / ${targets.length}) ${rec.spot || ""}`;
         const ok = await recalcSingleRecord(rec.id, false);
         if (ok) updatedCount++;
         else skippedCount++;
       }
       await fetchRecords();
-      prog.textContent = `✅ 完了: ${updatedCount}件を更新しました（GPSなし・対象外 ${skippedCount}件スキップ）`;
+      prog.textContent = `✅ [${label}] 完了: ${updatedCount}件を更新しました（GPSなし・対象外 ${skippedCount}件スキップ）`;
     } catch (err) {
       console.error(err);
       prog.textContent = `❌ 一括再計算中にエラーが発生しました: ${err.message}`;
@@ -1206,6 +1470,8 @@
       recordsCache = await res.json();
       document.getElementById("countBadge").textContent = recordsCache.length;
       statusEl.textContent = "☁️ 同期済み";
+      populateRecalcYearOptions();
+      populateSettingsYearOptions();
       updateStats();
       renderList();
     } catch (err) {
