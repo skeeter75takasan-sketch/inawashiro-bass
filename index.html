@@ -100,6 +100,121 @@
       margin: 0 0 8px;
       color: #e2e8f0;
     }
+    /* 過去の今日カード */
+    .on-this-day-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(30, 41, 59, 0.98));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .otd-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .otd-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+    .otd-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .otd-controls select {
+      flex: 1;
+      min-width: 120px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .otd-range-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .otd-step-btn {
+      background: #334155;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .otd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .otd-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+    }
+    .otd-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1e293b;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .otd-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .otd-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .otd-spot {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .otd-size {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .otd-nobite {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warn);
+    }
+    .otd-empty {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 4px;
+    }
     .form-group { margin-bottom: 12px; }
     label {
       display: block;
@@ -279,114 +394,6 @@
     .ext-link-btn span {
       color: var(--info);
       font-size: 12px;
-    }
-    /* 過去の今日（思い出・同時期）カード */
-    .otd-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .otd-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .otd-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #6ee7b7;
-    }
-    .otd-controls {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .otd-controls select {
-      flex: 1;
-      min-width: 140px;
-      padding: 6px 8px;
-      font-size: 13px;
-    }
-    .pm-group {
-      display: flex;
-      align-items: center;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .pm-btn {
-      background: #334155;
-      color: var(--text);
-      border: none;
-      width: 32px;
-      height: 32px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pm-val {
-      padding: 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--info);
-      min-width: 58px;
-      text-align: center;
-    }
-    .otd-list {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .otd-item {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      min-width: 138px;
-      max-width: 150px;
-      flex-shrink: 0;
-    }
-    .otd-thumb {
-      width: 100%;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 7px;
-      background: #1e293b;
-      cursor: pointer;
-      display: block;
-      margin-bottom: 6px;
-    }
-    .otd-date {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .otd-spot {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin: 2px 0;
-    }
-    .otd-size {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .otd-empty {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 6px 2px;
     }
     .recalc-panel {
       display: flex;
@@ -693,22 +700,23 @@
 
   <!-- 一覧表示 -->
   <div id="listView" class="hidden">
-    <!-- 過去の今日（同時期） -->
-    <div class="otd-card">
+    <!-- 過去の今日カード -->
+    <div class="on-this-day-card">
       <div class="otd-header">
-        <div id="otdTitle" class="otd-title">📅 過去の今日（同時期の釣果）</div>
+        <div class="otd-title">📅 過去の今日（<span id="otdTodayLabel"></span>）どこで釣れた？</div>
+        <div id="otdCountBadge" style="font-size:11px; color:#a7f3d0; font-weight:700;">0件</div>
       </div>
       <div class="otd-controls">
         <select id="otdYearsAgoSelect" onchange="renderOnThisDay()">
-          <option value="ALL">過去すべて（今年以外）</option>
+          <option value="ALL">過去すべて</option>
         </select>
-        <div class="pm-group">
-          <button type="button" class="pm-btn" onclick="changeOtdRange(-1)">−</button>
-          <span id="otdRangeLabel" class="pm-val">±3日</span>
-          <button type="button" class="pm-btn" onclick="changeOtdRange(1)">＋</button>
+        <div class="otd-range-box">
+          <button type="button" class="otd-step-btn" onclick="changeOtdRange(-1)">−</button>
+          <span id="otdRangeLabel">前後 ±3日</span>
+          <button type="button" class="otd-step-btn" onclick="changeOtdRange(1)">＋</button>
         </div>
       </div>
-      <div id="otdContainer"></div>
+      <div id="otdList" class="otd-list"></div>
     </div>
 
     <div class="stats-bar">
@@ -832,9 +840,11 @@
   let tileLayers = {};
   let currentBaseDepth = null;
   let offsetSettings = {};
-  let otdRangeDays = 3; // 過去の今日の前後日数（初期値±3日）
+  let otdRangeDays = 3;
 
   window.addEventListener("DOMContentLoaded", () => {
+    const today = new Date();
+    document.getElementById("otdTodayLabel").textContent = `${today.getMonth() + 1}/${today.getDate()}`;
     loadOffsetSettingsFromStorage();
     buildMonthInputs();
     populateSettingsYearOptions();
@@ -846,14 +856,8 @@
     fetchRecords();
   });
 
-  // ====== 過去の今日（同時期・何年前指定） ======
-  function changeOtdRange(delta) {
-    otdRangeDays = Math.min(30, Math.max(0, otdRangeDays + delta));
-    document.getElementById("otdRangeLabel").textContent = otdRangeDays === 0 ? "当日のみ" : `±${otdRangeDays}日`;
-    renderOnThisDay();
-  }
-
-  function populateOtdYearsAgoOptions() {
+  // ====== 過去の今日（何年前か選択・前後日数プラマイ） ======
+  function populateOtdYearOptions() {
     const sel = document.getElementById("otdYearsAgoSelect");
     const prev = sel.value || "ALL";
     const curYear = new Date().getFullYear();
@@ -867,7 +871,7 @@
     });
 
     const diffs = Array.from(diffSet).sort((a, b) => a - b);
-    sel.innerHTML = `<option value="ALL">過去すべて（今年以外）</option>` +
+    sel.innerHTML = `<option value="ALL">過去すべて</option>` +
       diffs.map(d => `<option value="${d}">${d}年前（${curYear - d}年）</option>`).join("");
 
     if (Array.from(sel.options).some(o => o.value === prev)) {
@@ -875,63 +879,68 @@
     }
   }
 
-  function dayDiffFromTodayMonthDay(dateObj, todayObj) {
-    const thisYear = todayObj.getFullYear();
-    const targetThisYear = new Date(thisYear, dateObj.getMonth(), dateObj.getDate());
-    const todayStart = new Date(thisYear, todayObj.getMonth(), todayObj.getDate());
-    const diffMs = targetThisYear.getTime() - todayStart.getTime();
-    let diffDays = Math.round(diffMs / 86400000);
-    // 年またぎ（例：12月末と1月初旬）の最短日数差を考慮
-    if (diffDays > 183) diffDays -= 365;
-    if (diffDays < -183) diffDays += 365;
-    return diffDays;
+  function changeOtdRange(delta) {
+    otdRangeDays = Math.min(30, Math.max(0, otdRangeDays + delta));
+    document.getElementById("otdRangeLabel").textContent = otdRangeDays === 0 ? "当日のみ (±0日)" : `前後 ±${otdRangeDays}日`;
+    renderOnThisDay();
+  }
+
+  function getCircularDayDiff(d1, d2) {
+    const refYear = 2024; // うるう年基準で月日差を計算
+    const a = new Date(refYear, d1.getMonth(), d1.getDate());
+    const b = new Date(refYear, d2.getMonth(), d2.getDate());
+    let diff = Math.abs((a - b) / 86400000);
+    if (diff > 183) diff = 366 - diff;
+    return Math.round(diff);
   }
 
   function renderOnThisDay() {
-    const container = document.getElementById("otdContainer");
-    const titleEl = document.getElementById("otdTitle");
-    const selVal = document.getElementById("otdYearsAgoSelect").value;
+    const container = document.getElementById("otdList");
+    const badge = document.getElementById("otdCountBadge");
+    const selectedDiff = document.getElementById("otdYearsAgoSelect").value;
     const today = new Date();
     const curYear = today.getFullYear();
-    titleEl.textContent = `📅 過去の今日（${today.getMonth() + 1}/${today.getDate()} 基準）`;
 
     const matches = recordsCache.filter(r => {
       const dt = new Date(String(r.record_date || "").replace(" ", "T"));
       if (isNaN(dt.getTime())) return false;
-      const y = dt.getFullYear();
-      if (y >= curYear) return false; // 今年は除外
-      if (selVal !== "ALL" && (curYear - y) !== parseInt(selVal, 10)) return false;
-      const diff = dayDiffFromTodayMonthDay(dt, today);
-      return Math.abs(diff) <= otdRangeDays;
-    });
+      const yearsAgo = curYear - dt.getFullYear();
+      if (yearsAgo <= 0) return false;
+      if (selectedDiff !== "ALL" && String(yearsAgo) !== selectedDiff) return false;
+      return getCircularDayDiff(dt, today) <= otdRangeDays;
+    }).sort((a, b) => String(b.record_date).localeCompare(String(a.record_date)));
+
+    badge.textContent = `${matches.length}件`;
 
     if (matches.length === 0) {
-      const label = selVal === "ALL" ? "過去" : `${selVal}年前`;
-      const rangeTxt = otdRangeDays === 0 ? "当日" : `前後${otdRangeDays}日`;
-      container.innerHTML = `<div class="otd-empty">${label}の${rangeTxt}に記録はありません（「＋」で範囲を広げられます）。</div>`;
+      const label = selectedDiff === "ALL" ? "過去" : `${selectedDiff}年前`;
+      container.innerHTML = `<div class="otd-empty">${label}の前後 ±${otdRangeDays}日 の記録はありません（「＋」で範囲を広げられます）</div>`;
       return;
     }
 
-    container.innerHTML = `<div class="otd-list">` + matches.map(r => {
+    container.innerHTML = matches.map(r => {
+      const dt = new Date(String(r.record_date).replace(" ", "T"));
+      const yearsAgo = curYear - dt.getFullYear();
+      const dateStr = `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
       const imgSrc = r.thumb_data || r.photo_url || "";
-      const thumbHtml = imgSrc
-        ? `<img src="${imgSrc}" class="otd-thumb" onclick="openOriginal('${r.photo_url || imgSrc}')" alt="過去の釣果" />`
-        : `<div class="otd-thumb" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:11px;">No Photo</div>`;
-
-      const dtStr = String(r.record_date || "").slice(0, 10).replace(/-/g, "/");
-      const sizeTxt = r.size != null
-        ? `${r.size} cm`
-        : `<span style="color:var(--warn); font-size:12px;">観察・0匹</span>`;
+      const imgHtml = imgSrc
+        ? `<img src="${imgSrc}" class="otd-thumb" onclick="openOriginal('${r.photo_url || imgSrc}')" alt="釣果サムネイル" />`
+        : `<div class="otd-thumb" style="display:flex;align-items:center;justify-content:center;color:#64748b;font-size:10px;">No Photo</div>`;
+      const sizeHtml = r.size != null
+        ? `<span class="otd-size">${r.size} cm</span>`
+        : `<span class="otd-nobite">観察・0匹</span>`;
 
       return `
         <div class="otd-item">
-          ${thumbHtml}
-          <div class="otd-date">${escapeHtml(dtStr)}</div>
-          <div class="otd-spot" title="${escapeHtml(r.spot)}">${escapeHtml(r.spot)}</div>
-          <div class="otd-size">${sizeTxt}</div>
+          ${imgHtml}
+          <div class="otd-info">
+            <div class="otd-date">${yearsAgo}年前（${dateStr}）</div>
+            <div class="otd-spot">${escapeHtml(r.spot || "ポイント未入力")}</div>
+          </div>
+          <div>${sizeHtml}</div>
         </div>
       `;
-    }).join("") + `</div>`;
+    }).join("");
   }
 
   // ====== 月齢計算（AI予測用） ======
@@ -942,4 +951,996 @@
     const age = ((diffDays % synodic) + synodic) % synodic;
     let label = "中潮・半月";
     if (age < 1.8 || age >= 27.8) label = "新月";
-    else if (age < 6.5) label = "
+    else if (age < 6.5) label = "若潮・三日月";
+    else if (age < 9.0) label = "上弦";
+    else if (age < 13.5) label = "中潮";
+    else if (age < 16.2) label = "満月（大潮）";
+    else if (age < 20.5) label = "中潮";
+    else if (age < 23.5) label = "下弦";
+    else label = "長潮・若潮";
+    return { age: Math.round(age * 10) / 10, label };
+  }
+
+  function updateMoonHint() {
+    const dtStr = document.getElementById("recordDate").value;
+    if (!dtStr) return;
+    const m = calcMoonPhase(new Date(dtStr));
+    document.getElementById("moonHint").textContent = `(月齢${m.age} ${m.label})`;
+  }
+
+  // ====== 月別水位オフセット設定管理 ======
+  function loadOffsetSettingsFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_OFFSETS);
+      offsetSettings = raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      offsetSettings = {};
+    }
+    if (!offsetSettings.ALL) {
+      offsetSettings.ALL = { ...DEFAULT_MONTHLY_OFFSET };
+    }
+  }
+
+  function saveOffsetSettingsToStorage() {
+    localStorage.setItem(STORAGE_KEY_OFFSETS, JSON.stringify(offsetSettings));
+  }
+
+  function getOffsetForDate(dateObj) {
+    const yearStr = String(dateObj.getFullYear());
+    const month = dateObj.getMonth() + 1;
+    if (offsetSettings[yearStr] && offsetSettings[yearStr][month] != null) {
+      return Number(offsetSettings[yearStr][month]);
+    }
+    if (offsetSettings.ALL && offsetSettings.ALL[month] != null) {
+      return Number(offsetSettings.ALL[month]);
+    }
+    return DEFAULT_MONTHLY_OFFSET[month] ?? 0;
+  }
+
+  function buildMonthInputs() {
+    const grid = document.getElementById("monthOffsetGrid");
+    let html = "";
+    for (let m = 1; m <= 12; m++) {
+      html += `
+        <div class="month-cell">
+          <label for="off_m_${m}">${m}月 (m)</label>
+          <input type="number" id="off_m_${m}" step="0.1" inputmode="decimal" />
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+
+  function populateSettingsYearOptions() {
+    const sel = document.getElementById("settingsYearSelect");
+    const prev = sel.value || "ALL";
+    const yearSet = new Set();
+    const curYear = new Date().getFullYear();
+    for (let y = curYear; y >= 2020; y--) yearSet.add(String(y));
+    recordsCache.forEach(r => {
+      const y = String(r.record_date || "").slice(0, 4);
+      if (/^\d{4}$/.test(y)) yearSet.add(y);
+    });
+    Object.keys(offsetSettings).forEach(k => {
+      if (/^\d{4}$/.test(k)) yearSet.add(k);
+    });
+    const years = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+    sel.innerHTML = `<option value="ALL">ALL（全年度共通・デフォルト）</option>` +
+      years.map(y => {
+        const hasCustom = !!offsetSettings[y];
+        return `<option value="${y}">${y}年${hasCustom ? "（個別設定あり）" : ""}</option>`;
+      }).join("");
+    if (Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function populateRecalcYearOptions() {
+    const sel = document.getElementById("recalcYearSelect");
+    const prev = sel.value || "ALL";
+    const yearCounts = {};
+    recordsCache.forEach(r => {
+      const y = String(r.record_date || "").slice(0, 4);
+      if (/^\d{4}$/.test(y)) {
+        yearCounts[y] = (yearCounts[y] || 0) + 1;
+      }
+    });
+    const years = Object.keys(yearCounts).sort((a, b) => Number(b) - Number(a));
+    sel.innerHTML = `<option value="ALL">全年度（過去すべて・${recordsCache.length}件）</option>` +
+      years.map(y => `<option value="${y}">${y}年（${yearCounts[y]}件）</option>`).join("");
+    if (Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function loadSettingsYearInputs() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    const statusEl = document.getElementById("settingsYearStatus");
+    const resetBtn = document.getElementById("resetYearBtn");
+    const src = (yr !== "ALL" && offsetSettings[yr]) ? offsetSettings[yr] : (offsetSettings.ALL || DEFAULT_MONTHLY_OFFSET);
+
+    for (let m = 1; m <= 12; m++) {
+      const val = src[m] != null ? src[m] : (DEFAULT_MONTHLY_OFFSET[m] ?? 0);
+      document.getElementById(`off_m_${m}`).value = val;
+    }
+
+    if (yr === "ALL") {
+      statusEl.textContent = "現在編集対象：ALL（全年度共通の基準値）";
+      resetBtn.textContent = "🔄 ALLを初期値に戻す";
+    } else if (offsetSettings[yr]) {
+      statusEl.textContent = `現在編集対象：${yr}年（個別設定を適用中）`;
+      resetBtn.textContent = `🗑️ ${yr}年の個別設定を削除してALLを使う`;
+    } else {
+      statusEl.textContent = `現在編集対象：${yr}年（現在はALLの値を表示中。保存すると個別設定になります）`;
+      resetBtn.textContent = `🔄 ALLの値を読み込み直す`;
+    }
+  }
+
+  function saveOffsetSettings() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    const newMap = {};
+    for (let m = 1; m <= 12; m++) {
+      const v = parseFloat(document.getElementById(`off_m_${m}`).value);
+      newMap[m] = isNaN(v) ? 0 : Math.round(v * 10) / 10;
+    }
+    offsetSettings[yr] = newMap;
+    saveOffsetSettingsToStorage();
+    populateSettingsYearOptions();
+    document.getElementById("settingsYearSelect").value = yr;
+    loadSettingsYearInputs();
+    applyMonthlyDefaultOffset();
+    alert(`✅ ${yr === "ALL" ? "ALL（全年度共通）" : yr + "年"}の月別水位オフセットを保存しました！`);
+  }
+
+  function resetOffsetSettings() {
+    const yr = document.getElementById("settingsYearSelect").value;
+    if (yr === "ALL") {
+      if (!confirm("ALL（全年度共通）を初期値に戻しますか？")) return;
+      offsetSettings.ALL = { ...DEFAULT_MONTHLY_OFFSET };
+    } else {
+      if (offsetSettings[yr]) {
+        if (!confirm(`${yr}年の個別設定を削除し、ALL（全年度共通）を使うように戻しますか？`)) return;
+        delete offsetSettings[yr];
+      }
+    }
+    saveOffsetSettingsToStorage();
+    populateSettingsYearOptions();
+    document.getElementById("settingsYearSelect").value = yr;
+    loadSettingsYearInputs();
+    applyMonthlyDefaultOffset();
+  }
+
+  // ====== 基本UI・地図 ======
+  function setNowToDateInput() {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("recordDate").value = now.toISOString().slice(0, 16);
+  }
+
+  function applyMonthlyDefaultOffset() {
+    const dtStr = document.getElementById("recordDate").value;
+    if (!dtStr) return;
+    const defOffset = getOffsetForDate(new Date(dtStr));
+    document.getElementById("waterOffset").value = defOffset;
+  }
+
+  function onDateOrOffsetChange(resetOffsetByMonth = false) {
+    updateMoonHint();
+    if (resetOffsetByMonth) {
+      applyMonthlyDefaultOffset();
+    }
+    autoFetchEnvironment(true);
+  }
+
+  function initLakeMap() {
+    lakeMap = L.map("lakeMap", { zoomControl: true }).setView(INAWASHIRO_CENTER, 12);
+
+    const gsiStd = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", {
+      attribution: "国土地理院",
+      maxZoom: 18
+    });
+    const gsiLake = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/lake1/{z}/{x}/{y}.png", {
+      attribution: "国土地理院 湖沼図",
+      maxZoom: 17,
+      opacity: 0.92
+    });
+    const gsiPhoto = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", {
+      attribution: "国土地理院 航空写真",
+      maxZoom: 18
+    });
+
+    tileLayers = {
+      lakeGroup: L.layerGroup([gsiStd, gsiLake]),
+      photoGroup: L.layerGroup([gsiPhoto, gsiLake])
+    };
+
+    tileLayers.lakeGroup.addTo(lakeMap);
+
+    lakeMap.on("click", (e) => {
+      setMapMarker(e.latlng.lat, e.latlng.lng, true);
+    });
+  }
+
+  function toggleMapLayer() {
+    const lbl = document.getElementById("lakeLayerLabel");
+    if (currentLayerType === "lake") {
+      lakeMap.removeLayer(tileLayers.lakeGroup);
+      tileLayers.photoGroup.addTo(lakeMap);
+      currentLayerType = "photo";
+      lbl.textContent = "表示: 航空写真 ＋ 湖沼図（等深線）";
+    } else {
+      lakeMap.removeLayer(tileLayers.photoGroup);
+      tileLayers.lakeGroup.addTo(lakeMap);
+      currentLayerType = "lake";
+      lbl.textContent = "表示: 国土地理院 湖沼図（等深線）";
+    }
+  }
+
+  function setMapMarker(lat, lon, triggerAuto = false) {
+    document.getElementById("lat").value = lat.toFixed(6);
+    document.getElementById("lon").value = lon.toFixed(6);
+
+    if (!lakeMarker) {
+      lakeMarker = L.marker([lat, lon], { draggable: true }).addTo(lakeMap);
+      lakeMarker.on("dragend", () => {
+        const pos = lakeMarker.getLatLng();
+        document.getElementById("lat").value = pos.lat.toFixed(6);
+        document.getElementById("lon").value = pos.lng.toFixed(6);
+        autoFetchEnvironment(true);
+      });
+    } else {
+      lakeMarker.setLatLng([lat, lon]);
+    }
+    lakeMap.setView([lat, lon], Math.max(lakeMap.getZoom(), 14));
+
+    if (triggerAuto) {
+      autoFetchEnvironment(true);
+    }
+  }
+
+  function onManualCoordChange() {
+    const lat = parseFloat(document.getElementById("lat").value);
+    const lon = parseFloat(document.getElementById("lon").value);
+    if (!isNaN(lat) && !isNaN(lon)) {
+      setMapMarker(lat, lon, true);
+    }
+  }
+
+  function switchTab(tab) {
+    const isForm = tab === "form";
+    const isList = tab === "list";
+    const isSettings = tab === "settings";
+    document.getElementById("formView").classList.toggle("hidden", !isForm);
+    document.getElementById("listView").classList.toggle("hidden", !isList);
+    document.getElementById("settingsView").classList.toggle("hidden", !isSettings);
+    document.getElementById("tabFormBtn").classList.toggle("active", isForm);
+    document.getElementById("tabListBtn").classList.toggle("active", isList);
+    document.getElementById("tabSettingsBtn").classList.toggle("active", isSettings);
+    if (isForm && lakeMap) {
+      setTimeout(() => lakeMap.invalidateSize(), 150);
+    }
+    if (isList) {
+      populateOtdYearOptions();
+      renderOnThisDay();
+      populateRecalcYearOptions();
+      renderList();
+    }
+    if (isSettings) {
+      populateSettingsYearOptions();
+      loadSettingsYearInputs();
+    }
+  }
+
+  async function handlePhotoSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    selectedFile = file;
+
+    const preview = document.getElementById("photoPreview");
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+    document.getElementById("photoPlaceholder").textContent = "別の写真に変更する";
+
+    const infoBox = document.getElementById("autoInfoBox");
+    infoBox.style.display = "block";
+    infoBox.innerHTML = "⏳ 過去・現地のExif日時・GPS・月齢・雨量・湖沼水を解析中...";
+
+    let msgs = [];
+    let dateUpdated = false;
+    try {
+      const exif = await exifr.parse(file, { gps: true, tiff: true, exif: true });
+
+      if (exif && (exif.DateTimeOriginal || exif.CreateDate)) {
+        const dt = new Date(exif.DateTimeOriginal || exif.CreateDate);
+        if (!isNaN(dt.getTime())) {
+          const local = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000);
+          document.getElementById("recordDate").value = local.toISOString().slice(0, 16);
+          updateMoonHint();
+          applyMonthlyDefaultOffset();
+          dateUpdated = true;
+          const moon = calcMoonPhase(dt);
+          msgs.push(`📅 撮影日時: ${dt.toLocaleString("ja-JP")}（月齢${moon.age} ${moon.label}）`);
+        }
+      }
+
+      if (exif && typeof exif.latitude === "number" && typeof exif.longitude === "number") {
+        setMapMarker(exif.latitude, exif.longitude, false);
+        msgs.push(`📍 GPS取得: ${exif.latitude.toFixed(5)}, ${exif.longitude.toFixed(5)}`);
+      } else {
+        msgs.push("⚠️ 写真にGPSがありません（地図タップまたは「📍 現在地」で取得可）");
+      }
+    } catch (err) {
+      console.error(err);
+      msgs.push("⚠️ Exif読取スキップ（元画像はそのまま保存されます）");
+    }
+
+    if (!dateUpdated) applyMonthlyDefaultOffset();
+    await autoFetchEnvironment(true, msgs);
+  }
+
+  function getCurrentGPS() {
+    if (!navigator.geolocation) {
+      alert("このブラウザはGPS取得に対応していません");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setMapMarker(pos.coords.latitude, pos.coords.longitude, true);
+      },
+      (err) => {
+        alert("現在地を取得できませんでした: " + err.message);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function estimateLakeDepthAndSpot(lat, lon) {
+    if (lat < 37.39 || lat > 37.55 || lon < 140.02 || lon > 140.18) {
+      return null;
+    }
+    let nearest = LAKE_SHORE_POINTS[0];
+    let minDist = Infinity;
+    for (const pt of LAKE_SHORE_POINTS) {
+      const d = calcDistanceMeters(lat, lon, pt.lat, pt.lon);
+      if (d < minDist) {
+        minDist = d;
+        nearest = pt;
+      }
+    }
+    const distFromCenter = calcDistanceMeters(lat, lon, INAWASHIRO_CENTER[0], INAWASHIRO_CENTER[1]);
+    const shoreRadius = 5600;
+    const offShoreMeters = Math.max(0, shoreRadius - distFromCenter);
+    let estDepth = Math.round((1.5 + offShoreMeters * nearest.slope) * 2) / 2;
+    estDepth = Math.min(Math.max(estDepth, 1.0), 45.0);
+
+    const areaLabel = minDist < 900 ? `${nearest.name}周辺` : `${nearest.name}沖`;
+    return { spot: areaLabel, baseDepth: estDepth };
+  }
+
+  async function computeCorrectedDepth(lat, lon, dateObj) {
+    const lakeEst = estimateLakeDepthAndSpot(lat, lon);
+    if (!lakeEst) return null;
+
+    const yyyy = dateObj.getFullYear();
+    const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const dd = String(dateObj.getDate()).padStart(2, "0");
+    const dateOnly = `${yyyy}-${mm}-${dd}`;
+    const targetHour = dateObj.getHours();
+
+    const startObj = new Date(dateObj.getTime() - 3 * 86400000);
+    const startDateOnly = `${startObj.getFullYear()}-${String(startObj.getMonth() + 1).padStart(2, "0")}-${String(startObj.getDate()).padStart(2, "0")}`;
+
+    const now = new Date();
+    const diffDays = (now - dateObj) / 86400000;
+    const baseUrl = diffDays > 5
+      ? "https://archive-api.open-meteo.com/v1/archive"
+      : "https://api.open-meteo.com/v1/forecast";
+
+    let rain3d = 0;
+    try {
+      const url = `${baseUrl}?latitude=${lat}&longitude=${lon}&hourly=precipitation&timezone=Asia%2FTokyo&start_date=${startDateOnly}&end_date=${dateOnly}`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.hourly && data.hourly.time && data.hourly.precipitation) {
+          const targetPrefix = `${dateOnly}T${String(targetHour).padStart(2, "0")}:`;
+          let idx = data.hourly.time.findIndex(t => t.startsWith(targetPrefix));
+          if (idx < 0) idx = data.hourly.time.length - 1;
+          const rains = data.hourly.precipitation.slice(0, idx + 1).filter(v => typeof v === "number");
+          rain3d = Math.round(rains.reduce((a, b) => a + b, 0) * 10) / 10;
+        }
+      }
+    } catch (e) {
+      console.warn("雨量取得フォールバック:", e);
+    }
+
+    const baseOffset = getOffsetForDate(dateObj);
+    let rainBoost = 0;
+    if (rain3d >= 80) rainBoost = 0.3;
+    else if (rain3d >= 40) rainBoost = 0.2;
+    else if (rain3d >= 15) rainBoost = 0.1;
+
+    const totalOffset = Math.round((baseOffset + rainBoost) * 10) / 10;
+    const finalDepth = Math.max(0.5, Math.round((lakeEst.baseDepth + totalOffset) * 2) / 2);
+
+    return {
+      baseDepth: lakeEst.baseDepth,
+      rain3d,
+      totalOffset,
+      finalDepth,
+      spot: lakeEst.spot
+    };
+  }
+
+  function recalcDepthOnly() {
+    const offset = parseFloat(document.getElementById("waterOffset").value) || 0;
+    if (currentBaseDepth != null) {
+      const finalDepth = Math.max(0.5, Math.round((currentBaseDepth + offset) * 2) / 2);
+      document.getElementById("depth").value = finalDepth;
+    }
+  }
+
+  async function autoFetchEnvironment(includeRainBoost = true, baseMsgs = []) {
+    const infoBox = document.getElementById("autoInfoBox");
+    infoBox.style.display = "block";
+
+    const rawLat = parseFloat(document.getElementById("lat").value);
+    const lat = !isNaN(rawLat) ? rawLat : INAWASHIRO_CENTER[0];
+    const lon = !isNaN(parseFloat(document.getElementById("lon").value))
+      ? parseFloat(document.getElementById("lon").value)
+      : INAWASHIRO_CENTER[1];
+    const dtStr = document.getElementById("recordDate").value;
+    if (!dtStr) return;
+
+    const msgs = [...baseMsgs];
+    const targetDate = new Date(dtStr);
+    const yyyy = targetDate.getFullYear();
+    const mm = String(targetDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(targetDate.getDate()).padStart(2, "0");
+    const dateOnly = `${yyyy}-${mm}-${dd}`;
+    const targetHour = targetDate.getHours();
+
+    if (!isNaN(rawLat)) {
+      const lakeEst = estimateLakeDepthAndSpot(lat, lon);
+      if (lakeEst) {
+        currentBaseDepth = lakeEst.baseDepth;
+        if (!document.getElementById("spot").value.trim()) {
+          document.getElementById("spot").value = lakeEst.spot;
+        }
+        document.getElementById("baseDepthHint").textContent = `(基準約${lakeEst.baseDepth}m)`;
+      }
+    }
+
+    try {
+      const startObj = new Date(targetDate.getTime() - 3 * 86400000);
+      const startDateOnly = `${startObj.getFullYear()}-${String(startObj.getMonth() + 1).padStart(2, "0")}-${String(startObj.getDate()).padStart(2, "0")}`;
+
+      const now = new Date();
+      const diffDays = (now - targetDate) / 86400000;
+      const baseUrl = diffDays > 5
+        ? "https://archive-api.open-meteo.com/v1/archive"
+        : "https://api.open-meteo.com/v1/forecast";
+
+      const url = `${baseUrl}?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=${startDateOnly}&end_date=${dateOnly}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("気象API応答エラー");
+      const data = await res.json();
+
+      if (data && data.hourly && data.hourly.time) {
+        const targetPrefix = `${dateOnly}T${String(targetHour).padStart(2, "0")}:`;
+        let idx = data.hourly.time.findIndex(t => t.startsWith(targetPrefix));
+        if (idx < 0) idx = data.hourly.time.length - 1;
+
+        const wCode = data.hourly.weather_code[idx];
+        const wSpeed = data.hourly.wind_speed_10m[idx];
+        const wDir = data.hourly.wind_direction_10m[idx];
+        const airTemp = data.hourly.temperature_2m[idx];
+
+        let weatherStr = "晴れ";
+        if (wSpeed >= 7.5) weatherStr = "強風・荒れ";
+        else if (wCode >= 51) weatherStr = "雨";
+        else if (wCode >= 2) weatherStr = "曇り";
+        document.getElementById("weather").value = weatherStr;
+
+        if (typeof wSpeed === "number") {
+          const roundedSpeed = Math.round(wSpeed * 2) / 2;
+          document.getElementById("windSpeed").value = roundedSpeed;
+          document.getElementById("wind").value = roundedSpeed < 0.8 ? "無風" : degToCompass8(wDir);
+        }
+
+        const rains = data.hourly.precipitation
+          ? data.hourly.precipitation.slice(0, idx + 1).filter(v => typeof v === "number")
+          : [];
+        const rain3d = Math.round(rains.reduce((a, b) => a + b, 0) * 10) / 10;
+
+        if (includeRainBoost && !isNaN(rawLat) && estimateLakeDepthAndSpot(lat, lon)) {
+          const baseOffset = getOffsetForDate(targetDate);
+          let rainBoost = 0;
+          if (rain3d >= 80) rainBoost = 0.3;
+          else if (rain3d >= 40) rainBoost = 0.2;
+          else if (rain3d >= 15) rainBoost = 0.1;
+
+          const totalOffset = Math.round((baseOffset + rainBoost) * 10) / 10;
+          document.getElementById("waterOffset").value = totalOffset;
+          msgs.push(`🌧️ 直前3日雨量: ${rain3d}mm → 水位補正 ${totalOffset >= 0 ? "+" : ""}${totalOffset}m`);
+        }
+
+        const temps = data.hourly.temperature_2m.slice(0, idx + 1).filter(v => typeof v === "number");
+        const avgAir3d = temps.length > 0 ? temps.reduce((a, b) => a + b, 0) / temps.length : airTemp;
+        const month = targetDate.getMonth() + 1;
+        const monthlyBase = [4.2, 3.8, 4.8, 8.2, 13.5, 18.5, 22.8, 25.0, 22.0, 17.2, 12.0, 7.2][month - 1];
+        const estWater = Math.round((monthlyBase * 0.65 + Math.max(2, avgAir3d) * 0.35) * 10) / 10;
+        document.getElementById("water").value = estWater;
+
+        msgs.push(`🌤️ 気象: ${weatherStr} / 風 ${document.getElementById("wind").value} ${document.getElementById("windSpeed").value}m/s（気温 ${airTemp}℃）`);
+        msgs.push(`🌡️ 推定表層水温: ${estWater}℃`);
+      }
+    } catch (err) {
+      console.error(err);
+      msgs.push("⚠️ 気象APIの自動取得をスキップしました（手入力可能です）");
+    }
+
+    recalcDepthOnly();
+    if (currentBaseDepth != null) {
+      msgs.push(`⚓ 補正後推定水深: 約${document.getElementById("depth").value}m`);
+    }
+
+    infoBox.innerHTML = msgs.join("<br>");
+  }
+
+  function degToCompass8(deg) {
+    if (deg == null || isNaN(deg)) return "";
+    const dirs = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"];
+    return dirs[Math.round(deg / 45) % 8];
+  }
+
+  function createThumbnailDataUrl(file, maxWidth = 360) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = () => resolve(null);
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function uploadOriginalToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error("Cloudinaryアップロード失敗: " + errText);
+    }
+    return await res.json();
+  }
+
+  function buildMetaPrefix(recordDateStr, sighting, fishMove, offsetVal) {
+    const tags = [];
+    const dt = new Date(recordDateStr.replace(" ", "T"));
+    if (!isNaN(dt.getTime())) {
+      const moon = calcMoonPhase(dt);
+      tags.push(`[月齢 ${moon.age} ${moon.label}]`);
+    }
+    if (sighting) tags.push(`[目撃: ${sighting}]`);
+    if (fishMove) tags.push(`[動き: ${fishMove}]`);
+    if (offsetVal != null && offsetVal !== 0) {
+      tags.push(`[水位補正 ${offsetVal >= 0 ? "+" : ""}${offsetVal}m]`);
+    }
+    return tags.join(" ");
+  }
+
+  async function saveRecord() {
+    const spot = document.getElementById("spot").value.trim();
+    const recordDate = document.getElementById("recordDate").value;
+    if (!spot) {
+      alert("ポイント名を入力してください");
+      return;
+    }
+
+    const btn = document.getElementById("saveBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ 保存中（写真をアップロードしています）...";
+
+    try {
+      let photoUrl = null;
+      let photoPublicId = null;
+      let thumbData = null;
+
+      if (selectedFile) {
+        thumbData = await createThumbnailDataUrl(selectedFile);
+        const cloudRes = await uploadOriginalToCloudinary(selectedFile);
+        photoUrl = cloudRes.secure_url;
+        photoPublicId = cloudRes.public_id;
+      }
+
+      const numOrNull = (id) => {
+        const v = document.getElementById(id).value;
+        return v === "" ? null : Number(v);
+      };
+
+      const offsetVal = numOrNull("waterOffset");
+      const sighting = document.getElementById("sighting").value;
+      const fishMove = document.getElementById("fishMove").value;
+      const dateFormatted = recordDate.replace("T", " ");
+
+      let memoText = document.getElementById("memo").value.trim();
+      const prefix = buildMetaPrefix(dateFormatted, sighting, fishMove, offsetVal);
+      if (prefix) {
+        memoText = memoText ? `${prefix}\n${memoText}` : prefix;
+      }
+
+      const payload = {
+        id: "bass_" + Date.now(),
+        record_date: dateFormatted,
+        spot: spot,
+        size: numOrNull("size"),
+        water: numOrNull("water"),
+        lure: document.getElementById("lure").value.trim() || null,
+        weather: document.getElementById("weather").value || null,
+        wind: document.getElementById("wind").value || null,
+        wind_speed: numOrNull("windSpeed"),
+        depth: numOrNull("depth"),
+        lat: numOrNull("lat"),
+        lon: numOrNull("lon"),
+        memo: memoText || null,
+        photo_url: photoUrl,
+        photo_public_id: photoPublicId,
+        thumb_data: thumbData
+      };
+
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/bass_records`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error("Supabase保存失敗: " + errText);
+      }
+
+      alert("✅ クラウドに保存しました！");
+      resetForm();
+      await fetchRecords();
+      switchTab("list");
+    } catch (err) {
+      console.error(err);
+      alert("❌ エラーが発生しました:\n" + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "☁️ クラウドに釣果・観察ログを保存";
+    }
+  }
+
+  function resetForm() {
+    selectedFile = null;
+    currentBaseDepth = null;
+    document.getElementById("photoInput").value = "";
+    document.getElementById("photoPreview").style.display = "none";
+    document.getElementById("photoPlaceholder").textContent = "タップして写真を選択（または撮影）";
+    document.getElementById("autoInfoBox").style.display = "none";
+    document.getElementById("baseDepthHint").textContent = "";
+    document.getElementById("size").value = "";
+    document.getElementById("sighting").value = "";
+    document.getElementById("fishMove").value = "";
+    document.getElementById("lure").value = "";
+    document.getElementById("memo").value = "";
+    document.getElementById("lat").value = "";
+    document.getElementById("lon").value = "";
+    document.getElementById("water").value = "";
+    document.getElementById("depth").value = "";
+    document.getElementById("weather").value = "";
+    document.getElementById("wind").value = "";
+    document.getElementById("windSpeed").value = "";
+    if (lakeMarker) {
+      lakeMap.removeLayer(lakeMarker);
+      lakeMarker = null;
+    }
+    setNowToDateInput();
+    updateMoonHint();
+    applyMonthlyDefaultOffset();
+  }
+
+  async function recalcSingleRecord(id, showAlert = true) {
+    const rec = recordsCache.find(r => r.id === id);
+    if (!rec) return false;
+    if (rec.lat == null || rec.lon == null) {
+      if (showAlert) alert("このデータにはGPS座標（Lat/Lon）がないため自動再計算できません。");
+      return false;
+    }
+
+    const dt = new Date(String(rec.record_date).replace(" ", "T"));
+    if (isNaN(dt.getTime())) {
+      if (showAlert) alert("日時の形式が正しくないため再計算できません。");
+      return false;
+    }
+
+    const calc = await computeCorrectedDepth(Number(rec.lat), Number(rec.lon), dt);
+    if (!calc) {
+      if (showAlert) alert("猪苗代湖の湖沼図エリア外の座標のためスキップしました。");
+      return false;
+    }
+
+    let updatedMemo = rec.memo || "";
+    updatedMemo = updatedMemo.replace(/\[水位補正 [^\]]+\]\s*/g, "").trim();
+    if (calc.totalOffset !== 0) {
+      const tagLine = `[水位補正 ${calc.totalOffset >= 0 ? "+" : ""}${calc.totalOffset}m]`;
+      updatedMemo = updatedMemo ? `${tagLine} ${updatedMemo}` : tagLine;
+    }
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/bass_records?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      },
+      body: JSON.stringify({
+        depth: calc.finalDepth,
+        memo: updatedMemo || null
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error("Supabase更新失敗: " + errText);
+    }
+
+    if (showAlert) {
+      await fetchRecords();
+      alert(`✅ 水深を再補正しました: ${calc.finalDepth}m（基準${calc.baseDepth}m / 補正${calc.totalOffset >= 0 ? "+" : ""}${calc.totalOffset}m / 3日雨量${calc.rain3d}mm）`);
+    }
+    return true;
+  }
+
+  async function recalcBySelectedYear() {
+    const targetYear = document.getElementById("recalcYearSelect").value;
+    const targets = targetYear === "ALL"
+      ? recordsCache
+      : recordsCache.filter(r => String(r.record_date || "").startsWith(targetYear));
+
+    if (targets.length === 0) {
+      alert("対象となる釣果データがありません。");
+      return;
+    }
+
+    const label = targetYear === "ALL" ? "全年度（過去すべて）" : `${targetYear}年`;
+    if (!confirm(`${label}のデータ（${targets.length}件）のうち、GPS付きデータの水深を最新設定で再計算して上書きしますか？`)) {
+      return;
+    }
+
+    const btn = document.getElementById("recalcExecBtn");
+    const prog = document.getElementById("recalcProgress");
+    btn.disabled = true;
+    prog.style.display = "block";
+
+    let updatedCount = 0;
+    let skippedCount = 0;
+
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        const rec = targets[i];
+        prog.textContent = `⏳ [${label}] 再計算中... (${i + 1} / ${targets.length}) ${rec.spot || ""}`;
+        const ok = await recalcSingleRecord(rec.id, false);
+        if (ok) updatedCount++;
+        else skippedCount++;
+      }
+      await fetchRecords();
+      prog.textContent = `✅ [${label}] 完了: ${updatedCount}件を更新しました（GPSなし・対象外 ${skippedCount}件スキップ）`;
+    } catch (err) {
+      console.error(err);
+      prog.textContent = `❌ 一括再計算中にエラーが発生しました: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function copyAiDataset() {
+    const targetYear = document.getElementById("recalcYearSelect").value;
+    const list = targetYear === "ALL"
+      ? recordsCache
+      : recordsCache.filter(r => String(r.record_date || "").startsWith(targetYear));
+
+    if (list.length === 0) {
+      alert("コピーするログがありません。");
+      return;
+    }
+
+    const lines = list.map(r => {
+      const dt = new Date(String(r.record_date).replace(" ", "T"));
+      const moon = !isNaN(dt.getTime()) ? calcMoonPhase(dt) : { age: "-", label: "-" };
+      return [
+        `日時:${r.record_date}`,
+        `月齢:${moon.age}(${moon.label})`,
+        `エリア:${r.spot}`,
+        `サイズ:${r.size != null ? r.size + "cm" : "0匹/記録のみ"}`,
+        `水温:${r.water != null ? r.water + "℃" : "-"}`,
+        `水深:${r.depth != null ? r.depth + "m" : "-"}`,
+        `天気:${r.weather || "-"}`,
+        `風:${r.wind || "-"}${r.wind_speed != null ? r.wind_speed + "m/s" : ""}`,
+        `ルアー:${r.lure || "-"}`,
+        `メモ:${(r.memo || "").replace(/\n/g, " / ")}`
+      ].join(" | ");
+    });
+
+    const promptText = `以下は猪苗代湖のバス釣り・観察ログ（${targetYear === "ALL" ? "全年度" : targetYear + "年"}・${list.length}件）です。水温・水深・月齢・目撃/動きの傾向から、次の釣行での狙いレンジとエリアを予測してください。\n\n` + lines.join("\n");
+
+    try {
+      await navigator.clipboard.writeText(promptText);
+      alert(`🤖 AI予測用ログ（${list.length}件）をクリップボードにコピーしました！`);
+    } catch (e) {
+      alert("クリップボードへのコピーに失敗しました。");
+    }
+  }
+
+  async function fetchRecords() {
+    const statusEl = document.getElementById("syncStatus");
+    statusEl.textContent = "同期中...";
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/bass_records?select=*&order=record_date.desc`, {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        }
+      });
+      if (!res.ok) throw new Error(await res.text());
+      recordsCache = await res.json();
+      document.getElementById("countBadge").textContent = recordsCache.length;
+      statusEl.textContent = "☁️ 同期済み";
+      populateOtdYearOptions();
+      renderOnThisDay();
+      populateRecalcYearOptions();
+      populateSettingsYearOptions();
+      updateStats();
+      renderList();
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "⚠️ 通信エラー";
+    }
+  }
+
+  function updateStats() {
+    document.getElementById("statTotal").textContent = recordsCache.length + "件";
+    const sizes = recordsCache.map(r => Number(r.size)).filter(n => !isNaN(n) && n > 0);
+    if (sizes.length > 0) {
+      const max = Math.max(...sizes);
+      const avg = (sizes.reduce((a, b) => a + b, 0) / sizes.length).toFixed(1);
+      document.getElementById("statMax").textContent = max + "cm";
+      document.getElementById("statAvg").textContent = avg + "cm";
+    } else {
+      document.getElementById("statMax").textContent = "-";
+      document.getElementById("statAvg").textContent = "-";
+    }
+  }
+
+  function renderList() {
+    const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("recordsContainer");
+    const filtered = recordsCache.filter(r => {
+      if (!kw) return true;
+      return [r.spot, r.lure, r.memo, r.record_date].some(v => v && v.toLowerCase().includes(kw));
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">該当するログがありません</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => {
+      const imgSrc = r.thumb_data || r.photo_url || "";
+      const imgHtml = imgSrc
+        ? `<img src="${imgSrc}" class="record-thumb" onclick="openOriginal('${r.photo_url || imgSrc}')" alt="釣果写真" />`
+        : `<div class="record-thumb" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px;">No Photo</div>`;
+
+      const dt = new Date(String(r.record_date).replace(" ", "T"));
+      const moonBadge = !isNaN(dt.getTime()) ? `🌙 月齢${calcMoonPhase(dt).age}` : null;
+
+      const tags = [
+        moonBadge,
+        r.lure ? `🎣 ${escapeHtml(r.lure)}` : null,
+        r.water != null ? `🌡️ ${r.water}℃` : null,
+        r.depth != null ? `⚓ ${r.depth}m` : null,
+        r.weather ? `${escapeHtml(r.weather)}` : null,
+        r.wind ? `🍃 ${escapeHtml(r.wind)}${r.wind_speed != null ? r.wind_speed + "m" : ""}` : null
+      ].filter(Boolean).map(t => `<span class="tag">${t}</span>`).join("");
+
+      const sizeHtml = r.size != null
+        ? `<span class="record-size">${r.size} cm</span>`
+        : `<span class="record-nobite">観察・0匹記録</span>`;
+
+      const mapLink = (r.lat != null && r.lon != null)
+        ? `<a class="link-btn" href="https://maps.google.com/?q=${r.lat},${r.lon}" target="_blank">📍 Googleマップ</a>`
+        : `<span style="color:var(--muted);">📍 GPSなし</span>`;
+
+      const origLink = r.photo_url
+        ? `<a class="link-btn" href="${r.photo_url}" target="_blank">🖼️ 原寸写真</a>`
+        : "";
+
+      return `
+        <div class="record-item">
+          <div class="record-top">
+            ${imgHtml}
+            <div class="record-main">
+              <div class="record-date">${escapeHtml(r.record_date)}</div>
+              <div class="record-spot">${escapeHtml(r.spot)}</div>
+              <div>${sizeHtml}</div>
+              <div class="tags">${tags}</div>
+            </div>
+          </div>
+          ${r.memo ? `<div class="record-memo">${escapeHtml(r.memo)}</div>` : ""}
+          <div class="record-actions">
+            <div class="action-left">
+              ${mapLink}
+              ${origLink}
+            </div>
+            <div class="action-right">
+              <button class="recalc-btn" onclick="recalcSingleRecord('${r.id}', true)">🔄 水深再計算</button>
+              <button class="del-btn" onclick="deleteRecord('${r.id}')">削除</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openOriginal(url) {
+    if (url) window.open(url, "_blank");
+  }
+
+  async function deleteRecord(id) {
+    if (!confirm("このログを削除しますか？")) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/bass_records?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        }
+      });
+      if (!res.ok) throw new Error(await res.text());
+      await fetchRecords();
+    } catch (err) {
+      alert("削除エラー: " + err.message);
+    }
+  }
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
+</body>
+</html>
