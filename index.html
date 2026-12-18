@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>猪苗代湖 Bass Log Ver.0.8</title>
+  <title>猪苗代湖 Bass Log Ver.0.9</title>
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -322,6 +322,13 @@
       color: var(--accent);
       margin-right: 8px;
     }
+    .record-nobite {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--warn);
+      margin-right: 8px;
+    }
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -412,7 +419,7 @@
 <body>
 
 <header>
-  <h1>🎣 猪苗代湖 Bass Log <span class="badge">Ver.0.8</span></h1>
+  <h1>🎣 猪苗代湖 Bass Log <span class="badge">Ver.0.9</span></h1>
   <div id="syncStatus" class="sync-status">接続待機中</div>
 </header>
 
@@ -427,7 +434,7 @@
   <div id="formView">
     <div class="card">
       <div class="form-group">
-        <label>📸 釣果写真 <span class="label-hint">（過去写真もExif日時・GPS＋雨量・水位補正を自動反映）</span></label>
+        <label>📸 釣果・状況写真 <span class="label-hint">（0匹ログ・魚探・湖面写真もOK）</span></label>
         <div class="photo-box" onclick="document.getElementById('photoInput').click()">
           <div id="photoPlaceholder">タップして写真を選択（または撮影）</div>
           <img id="photoPreview" class="photo-preview" alt="プレビュー" />
@@ -438,12 +445,39 @@
 
       <div class="row-2">
         <div class="form-group">
-          <label>日時</label>
+          <label>日時 <span id="moonHint" class="label-hint"></span></label>
           <input type="datetime-local" id="recordDate" onchange="onDateOrOffsetChange(true)" />
         </div>
         <div class="form-group">
-          <label>サイズ (cm)</label>
-          <input type="number" id="size" step="0.5" placeholder="例: 48.5" inputmode="decimal" />
+          <label>サイズ (cm) <span class="label-hint">（釣れなければ空欄可）</span></label>
+          <input type="number" id="size" step="0.5" placeholder="例: 48.5 / 0匹は空欄" inputmode="decimal" />
+        </div>
+      </div>
+
+      <!-- AI予測用：魚を見たか・動き -->
+      <div class="row-2">
+        <div class="form-group">
+          <label>👀 魚を見た・反応 <span class="label-hint">（AI予測用）</span></label>
+          <select id="sighting">
+            <option value="">選択（未指定）</option>
+            <option value="目撃（クルージング）">👀 目撃（クルージング）</option>
+            <option value="ネスト・ベッド確認">🥚 ネスト・ベッド確認</option>
+            <option value="チェイス・ショートバイト">⚡ チェイス・ショートバイト</option>
+            <option value="魚探反応あり">📡 魚探反応あり</option>
+            <option value="バラシ">💨 バラシ</option>
+            <option value="魚影なし（ボウズ）">🚫 魚影なし（ボウズ）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🧭 魚の動き・ポジション</label>
+          <select id="fishMove">
+            <option value="">選択（未指定）</option>
+            <option value="シャロー接岸">🌊 シャロー接岸</option>
+            <option value="スポーニング絡み">🌸 スポーニング絡み</option>
+            <option value="ブレイク・ミドル">📐 ブレイク・ミドル</option>
+            <option value="ディープ待機">⚓ ディープ待機</option>
+            <option value="回遊・ベイト追尾">🐟 回遊・ベイト追尾</option>
+          </select>
         </div>
       </div>
 
@@ -488,7 +522,7 @@
       </div>
 
       <div class="form-group">
-        <label>ヒットルアー / リグ</label>
+        <label>ヒットルアー / リグ（または試したルアー）</label>
         <input type="text" id="lure" placeholder="例: フットボールジグ 1/2oz / ヤマセンコー" />
       </div>
 
@@ -541,11 +575,11 @@
       </div>
 
       <div class="form-group">
-        <label>メモ（ベイト・レンジ・アクション・放流水位メモなど）</label>
-        <textarea id="memo" rows="3" placeholder="例: ウィードエッジにワカサギ反応あり、フォールでバイト"></textarea>
+        <label>メモ（魚の向き・スクール規模・水色・放流水位など）</label>
+        <textarea id="memo" rows="3" placeholder="例: プリスポーンのメス3本がウィード際を回遊、まだ口を使わず"></textarea>
       </div>
 
-      <button id="saveBtn" class="btn btn-primary" onclick="saveRecord()">☁️ クラウドに釣果を保存</button>
+      <button id="saveBtn" class="btn btn-primary" onclick="saveRecord()">☁️ クラウドに釣果・観察ログを保存</button>
     </div>
   </div>
 
@@ -554,7 +588,7 @@
     <div class="stats-bar">
       <div class="stat-box">
         <div id="statTotal" class="stat-num">0</div>
-        <div class="stat-lbl">総釣果数</div>
+        <div class="stat-lbl">総ログ数</div>
       </div>
       <div class="stat-box">
         <div id="statMax" class="stat-num">-</div>
@@ -567,12 +601,15 @@
     </div>
 
     <div class="card" style="padding:10px;">
-      <input type="text" id="searchInput" placeholder="🔍 ポイント・ルアー・メモで絞り込み..." oninput="renderList()" />
+      <input type="text" id="searchInput" placeholder="🔍 ポイント・目撃・動き・月齢・メモで絞り込み..." oninput="renderList()" />
       <div class="recalc-panel">
         <select id="recalcYearSelect">
           <option value="ALL">全年度（過去すべて）</option>
         </select>
-        <button id="recalcExecBtn" type="button" class="btn-auto" onclick="recalcBySelectedYear()" style="white-space:nowrap; padding:10px 12px;">🔄 水深再計算を実行</button>
+        <button id="recalcExecBtn" type="button" class="btn-auto" onclick="recalcBySelectedYear()" style="white-space:nowrap; padding:10px 12px;">🔄 水深再計算</button>
+      </div>
+      <div class="recalc-panel">
+        <button type="button" class="btn-sub" onclick="copyAiDataset()" style="width:100%; padding:9px;">🤖 AI予測用ログをコピー（月齢・目撃・水深・水温）</button>
       </div>
       <div id="recalcProgress" style="font-size:12px; color:var(--info); display:none; margin-top:6px;"></div>
     </div>
@@ -640,7 +677,6 @@
 
   const INAWASHIRO_CENTER = [37.475, 140.095];
 
-  // デフォルトの月別水位オフセット(m)（1〜12月）
   const DEFAULT_MONTHLY_OFFSET = {
     1: 0.0, 2: 0.0, 3: 0.1, 4: 0.2, 5: 0.1, 6: -0.2,
     7: -0.3, 8: -0.3, 9: -0.1, 10: 0.0, 11: 0.0, 12: 0.0
@@ -677,10 +713,36 @@
     populateSettingsYearOptions();
     loadSettingsYearInputs();
     setNowToDateInput();
+    updateMoonHint();
     applyMonthlyDefaultOffset();
     initLakeMap();
     fetchRecords();
   });
+
+  // ====== 月齢計算（AI予測用） ======
+  function calcMoonPhase(dateObj) {
+    const synodic = 29.53058867;
+    const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const diffDays = (dateObj.getTime() - refNewMoon) / 86400000;
+    const age = ((diffDays % synodic) + synodic) % synodic;
+    let label = "中潮・半月";
+    if (age < 1.8 || age >= 27.8) label = "新月";
+    else if (age < 6.5) label = "若潮・三日月";
+    else if (age < 9.0) label = "上弦";
+    else if (age < 13.5) label = "中潮";
+    else if (age < 16.2) label = "満月（大潮）";
+    else if (age < 20.5) label = "中潮";
+    else if (age < 23.5) label = "下弦";
+    else label = "長潮・若潮";
+    return { age: Math.round(age * 10) / 10, label };
+  }
+
+  function updateMoonHint() {
+    const dtStr = document.getElementById("recordDate").value;
+    if (!dtStr) return;
+    const m = calcMoonPhase(new Date(dtStr));
+    document.getElementById("moonHint").textContent = `(月齢${m.age} ${m.label})`;
+  }
 
   // ====== 月別水位オフセット設定管理 ======
   function loadOffsetSettingsFromStorage() {
@@ -839,6 +901,7 @@
   }
 
   function onDateOrOffsetChange(resetOffsetByMonth = false) {
+    updateMoonHint();
     if (resetOffsetByMonth) {
       applyMonthlyDefaultOffset();
     }
@@ -954,7 +1017,7 @@
 
     const infoBox = document.getElementById("autoInfoBox");
     infoBox.style.display = "block";
-    infoBox.innerHTML = "⏳ 過去・現地のExif日時・GPS・雨量・湖沼水を解析中...";
+    infoBox.innerHTML = "⏳ 過去・現地のExif日時・GPS・月齢・雨量・湖沼水を解析中...";
 
     let msgs = [];
     let dateUpdated = false;
@@ -966,9 +1029,11 @@
         if (!isNaN(dt.getTime())) {
           const local = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000);
           document.getElementById("recordDate").value = local.toISOString().slice(0, 16);
+          updateMoonHint();
           applyMonthlyDefaultOffset();
           dateUpdated = true;
-          msgs.push(`📅 撮影日時: ${dt.toLocaleString("ja-JP")}（${dt.getFullYear()}年${dt.getMonth() + 1}月水位オフセット適用）`);
+          const moon = calcMoonPhase(dt);
+          msgs.push(`📅 撮影日時: ${dt.toLocaleString("ja-JP")}（月齢${moon.age} ${moon.label}）`);
         }
       }
 
@@ -1246,6 +1311,21 @@
     return await res.json();
   }
 
+  function buildMetaPrefix(recordDateStr, sighting, fishMove, offsetVal) {
+    const tags = [];
+    const dt = new Date(recordDateStr.replace(" ", "T"));
+    if (!isNaN(dt.getTime())) {
+      const moon = calcMoonPhase(dt);
+      tags.push(`[月齢 ${moon.age} ${moon.label}]`);
+    }
+    if (sighting) tags.push(`[目撃: ${sighting}]`);
+    if (fishMove) tags.push(`[動き: ${fishMove}]`);
+    if (offsetVal != null && offsetVal !== 0) {
+      tags.push(`[水位補正 ${offsetVal >= 0 ? "+" : ""}${offsetVal}m]`);
+    }
+    return tags.join(" ");
+  }
+
   async function saveRecord() {
     const spot = document.getElementById("spot").value.trim();
     const recordDate = document.getElementById("recordDate").value;
@@ -1276,17 +1356,19 @@
       };
 
       const offsetVal = numOrNull("waterOffset");
+      const sighting = document.getElementById("sighting").value;
+      const fishMove = document.getElementById("fishMove").value;
+      const dateFormatted = recordDate.replace("T", " ");
+
       let memoText = document.getElementById("memo").value.trim();
-      if (offsetVal != null && offsetVal !== 0) {
-        const tagLine = `[水位補正 ${offsetVal >= 0 ? "+" : ""}${offsetVal}m]`;
-        if (!memoText.includes("[水位補正")) {
-          memoText = memoText ? `${tagLine} ${memoText}` : tagLine;
-        }
+      const prefix = buildMetaPrefix(dateFormatted, sighting, fishMove, offsetVal);
+      if (prefix) {
+        memoText = memoText ? `${prefix}\n${memoText}` : prefix;
       }
 
       const payload = {
         id: "bass_" + Date.now(),
-        record_date: recordDate.replace("T", " "),
+        record_date: dateFormatted,
         spot: spot,
         size: numOrNull("size"),
         water: numOrNull("water"),
@@ -1328,7 +1410,7 @@
       alert("❌ エラーが発生しました:\n" + err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "☁️ クラウドに釣果を保存";
+      btn.textContent = "☁️ クラウドに釣果・観察ログを保存";
     }
   }
 
@@ -1341,6 +1423,8 @@
     document.getElementById("autoInfoBox").style.display = "none";
     document.getElementById("baseDepthHint").textContent = "";
     document.getElementById("size").value = "";
+    document.getElementById("sighting").value = "";
+    document.getElementById("fishMove").value = "";
     document.getElementById("lure").value = "";
     document.getElementById("memo").value = "";
     document.getElementById("lat").value = "";
@@ -1355,10 +1439,10 @@
       lakeMarker = null;
     }
     setNowToDateInput();
+    updateMoonHint();
     applyMonthlyDefaultOffset();
   }
 
-  // 保存済み1件の水深再補正（Supabase PATCH）
   async function recalcSingleRecord(id, showAlert = true) {
     const rec = recordsCache.find(r => r.id === id);
     if (!rec) return false;
@@ -1380,8 +1464,7 @@
     }
 
     let updatedMemo = rec.memo || "";
-    const tagRegex = /\[水位補正 [^\]]+\]\s*/g;
-    updatedMemo = updatedMemo.replace(tagRegex, "").trim();
+    updatedMemo = updatedMemo.replace(/\[水位補正 [^\]]+\]\s*/g, "").trim();
     if (calc.totalOffset !== 0) {
       const tagLine = `[水位補正 ${calc.totalOffset >= 0 ? "+" : ""}${calc.totalOffset}m]`;
       updatedMemo = updatedMemo ? `${tagLine} ${updatedMemo}` : tagLine;
@@ -1413,7 +1496,6 @@
     return true;
   }
 
-  // 対象年度別 or 全件の一括再補正
   async function recalcBySelectedYear() {
     const targetYear = document.getElementById("recalcYearSelect").value;
     const targets = targetYear === "ALL"
@@ -1426,7 +1508,7 @@
     }
 
     const label = targetYear === "ALL" ? "全年度（過去すべて）" : `${targetYear}年`;
-    if (!confirm(`${label}の釣果データ（${targets.length}件）のうち、GPS付きデータの水深を最新設定で再計算して上書きしますか？`)) {
+    if (!confirm(`${label}のデータ（${targets.length}件）のうち、GPS付きデータの水深を最新設定で再計算して上書きしますか？`)) {
       return;
     }
 
@@ -1456,6 +1538,45 @@
     }
   }
 
+  // AI予測用テキストコピー
+  async function copyAiDataset() {
+    const targetYear = document.getElementById("recalcYearSelect").value;
+    const list = targetYear === "ALL"
+      ? recordsCache
+      : recordsCache.filter(r => String(r.record_date || "").startsWith(targetYear));
+
+    if (list.length === 0) {
+      alert("コピーするログがありません。");
+      return;
+    }
+
+    const lines = list.map(r => {
+      const dt = new Date(String(r.record_date).replace(" ", "T"));
+      const moon = !isNaN(dt.getTime()) ? calcMoonPhase(dt) : { age: "-", label: "-" };
+      return [
+        `日時:${r.record_date}`,
+        `月齢:${moon.age}(${moon.label})`,
+        `エリア:${r.spot}`,
+        `サイズ:${r.size != null ? r.size + "cm" : "0匹/記録のみ"}`,
+        `水温:${r.water != null ? r.water + "℃" : "-"}`,
+        `水深:${r.depth != null ? r.depth + "m" : "-"}`,
+        `天気:${r.weather || "-"}`,
+        `風:${r.wind || "-"}${r.wind_speed != null ? r.wind_speed + "m/s" : ""}`,
+        `ルアー:${r.lure || "-"}`,
+        `メモ:${(r.memo || "").replace(/\n/g, " / ")}`
+      ].join(" | ");
+    });
+
+    const promptText = `以下は猪苗代湖のバス釣り・観察ログ（${targetYear === "ALL" ? "全年度" : targetYear + "年"}・${list.length}件）です。水温・水深・月齢・目撃/動きの傾向から、次の釣行での狙いレンジとエリアを予測してください。\n\n` + lines.join("\n");
+
+    try {
+      await navigator.clipboard.writeText(promptText);
+      alert(`🤖 AI予測用ログ（${list.length}件）をクリップボードにコピーしました！`);
+    } catch (e) {
+      alert("クリップボードへのコピーに失敗しました。");
+    }
+  }
+
   async function fetchRecords() {
     const statusEl = document.getElementById("syncStatus");
     statusEl.textContent = "同期中...";
@@ -1481,7 +1602,7 @@
   }
 
   function updateStats() {
-    document.getElementById("statTotal").textContent = recordsCache.length + "本";
+    document.getElementById("statTotal").textContent = recordsCache.length + "件";
     const sizes = recordsCache.map(r => Number(r.size)).filter(n => !isNaN(n) && n > 0);
     if (sizes.length > 0) {
       const max = Math.max(...sizes);
@@ -1503,7 +1624,7 @@
     });
 
     if (filtered.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">該当する釣果データがありません</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">該当するログがありません</div>`;
       return;
     }
 
@@ -1513,13 +1634,21 @@
         ? `<img src="${imgSrc}" class="record-thumb" onclick="openOriginal('${r.photo_url || imgSrc}')" alt="釣果写真" />`
         : `<div class="record-thumb" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px;">No Photo</div>`;
 
+      const dt = new Date(String(r.record_date).replace(" ", "T"));
+      const moonBadge = !isNaN(dt.getTime()) ? `🌙 月齢${calcMoonPhase(dt).age}` : null;
+
       const tags = [
+        moonBadge,
         r.lure ? `🎣 ${escapeHtml(r.lure)}` : null,
         r.water != null ? `🌡️ ${r.water}℃` : null,
         r.depth != null ? `⚓ ${r.depth}m` : null,
         r.weather ? `${escapeHtml(r.weather)}` : null,
         r.wind ? `🍃 ${escapeHtml(r.wind)}${r.wind_speed != null ? r.wind_speed + "m" : ""}` : null
       ].filter(Boolean).map(t => `<span class="tag">${t}</span>`).join("");
+
+      const sizeHtml = r.size != null
+        ? `<span class="record-size">${r.size} cm</span>`
+        : `<span class="record-nobite">観察・0匹記録</span>`;
 
       const mapLink = (r.lat != null && r.lon != null)
         ? `<a class="link-btn" href="https://maps.google.com/?q=${r.lat},${r.lon}" target="_blank">📍 Googleマップ</a>`
@@ -1536,9 +1665,7 @@
             <div class="record-main">
               <div class="record-date">${escapeHtml(r.record_date)}</div>
               <div class="record-spot">${escapeHtml(r.spot)}</div>
-              <div>
-                <span class="record-size">${r.size != null ? r.size + " cm" : "サイズ未入力"}</span>
-              </div>
+              <div>${sizeHtml}</div>
               <div class="tags">${tags}</div>
             </div>
           </div>
@@ -1563,7 +1690,7 @@
   }
 
   async function deleteRecord(id) {
-    if (!confirm("この釣果データを削除しますか？")) return;
+    if (!confirm("このログを削除しますか？")) return;
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/bass_records?id=eq.${encodeURIComponent(id)}`, {
         method: "DELETE",
