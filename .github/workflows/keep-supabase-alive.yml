@@ -1,0 +1,18 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # 3日に1回（日本時間の正午ごろ）に自動実行
+    - cron: '0 3 */3 * *'
+  workflow_dispatch: # 手動テスト実行ボタンを有効化
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase bass_records
+        run: |
+          curl -sS -o /dev/null -w "HTTP Status: %{http_code}\n" \
+            "https://ffozgqnsxyoyywlivfdx.supabase.co/rest/v1/bass_records?select=id&limit=1" \
+            -H "apikey: sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP" \
+            -H "Authorization: Bearer sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
