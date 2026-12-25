@@ -2,8 +2,8 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # 3日に1回（日本時間の正午ごろ）に自動実行
-    - cron: '0 3 */3 * *'
+    # 毎日1回（日本時間の正午ごろ）に自動実行
+    - cron: '0 3 * * *'
   workflow_dispatch: # 手動テスト実行ボタンを有効化
 
 jobs:
@@ -12,7 +12,10 @@ jobs:
     steps:
       - name: Ping Supabase bass_records
         run: |
-          curl -sS -o /dev/null -w "HTTP Status: %{http_code}\n" \
-            "https://ffozgqnsxyoyywlivfdx.supabase.co/rest/v1/bass_records?select=id&limit=1" \
-            -H "apikey: sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP" \
-            -H "Authorization: Bearer sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
+          for i in 1 2 3; do
+            curl -sS -o /dev/null -w "Ping $i HTTP Status: %{http_code}\n" \
+              "https://ffozgqnsxyoyywlivfdx.supabase.co/rest/v1/bass_records?select=id,record_date&limit=5" \
+              -H "apikey: sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP" \
+              -H "Authorization: Bearer sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
+            sleep 2
+          done
