@@ -10,12 +10,37 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase bass_records
+      - name: Insert, Read, and Delete 3 Dummy Rows in Supabase
         run: |
-          for i in 1 2 3; do
-            curl -sS -o /dev/null -w "Ping $i HTTP Status: %{http_code}\n" \
-              "https://ffozgqnsxyoyywlivfdx.supabase.co/rest/v1/bass_records?select=id,record_date&limit=5" \
-              -H "apikey: sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP" \
-              -H "Authorization: Bearer sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
-            sleep 2
-          done
+          SUPABASE_URL="https://ffozgqnsxyoyywlivfdx.supabase.co"
+          SUPABASE_KEY="sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
+          NOW=$(date -u +"%Y-%m-%d %H:%M")
+
+          echo "1. 3行のダミーデータを追加 (POST)"
+          curl -sS -o /dev/null -w "POST Status: %{http_code}\n" \
+            -X POST "${SUPABASE_URL}/rest/v1/bass_records" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "[
+              {\"id\":\"keepalive_1\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_1\",\"memo\":\"auto ping 1\"},
+              {\"id\":\"keepalive_2\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_2\",\"memo\":\"auto ping 2\"},
+              {\"id\":\"keepalive_3\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_3\",\"memo\":\"auto ping 3\"}
+            ]"
+
+          sleep 2
+
+          echo "2. データを読み取り (GET)"
+          curl -sS -o /dev/null -w "GET Status: %{http_code}\n" \
+            "${SUPABASE_URL}/rest/v1/bass_records?select=id,record_date&limit=5" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}"
+
+          sleep 2
+
+          echo "3. 3行のダミーデータを削除 (DELETE)"
+          curl -sS -o /dev/null -w "DELETE Status: %{http_code}\n" \
+            -X DELETE "${SUPABASE_URL}/rest/v1/bass_records?id=in.(keepalive_1,keepalive_2,keepalive_3)" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}"
