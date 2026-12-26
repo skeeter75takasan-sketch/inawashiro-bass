@@ -34,9 +34,9 @@ jobs:
           COUNT=$(( (RANDOM % 3) + 1 ))
           PAYLOAD="["
           for i in $(seq 1 "$COUNT"); do
-            UID="ka_${GITHUB_RUN_ID}_${i}_${RANDOM}"
+            ROW_ID="ka_${GITHUB_RUN_ID}_${i}_${RANDOM}"
             [ "$i" -gt 1 ] && PAYLOAD="${PAYLOAD},"
-            PAYLOAD="${PAYLOAD}{\"id\":\"${UID}\",\"note\":\"ping_${i}\"}"
+            PAYLOAD="${PAYLOAD}{\"id\":\"${ROW_ID}\",\"note\":\"ping_${i}\"}"
           done
           PAYLOAD="${PAYLOAD}]"
 
