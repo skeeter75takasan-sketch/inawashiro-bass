@@ -2,45 +2,58 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # 毎日1回（日本時間の正午ごろ）に自動実行
-    - cron: '0 3 * * *'
-  workflow_dispatch: # 手動テスト実行ボタンを有効化
+    # 日本時間の 2:17 と 3:43 に実行（7時〜18時の釣行時間を完全に回避）
+    - cron: '17 17 * * *'
+    - cron: '43 18 * * *'
+  workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert, Read, and Delete 3 Dummy Rows in Supabase
+      - name: Staggered keepalive on dedicated table
         run: |
           SUPABASE_URL="https://ffozgqnsxyoyywlivfdx.supabase.co"
           SUPABASE_KEY="sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
-          NOW=$(date -u +"%Y-%m-%d %H:%M")
 
-          echo "1. 3行のダミーデータを追加 (POST)"
+          # 手動テスト時は待たない。自動実行時は 0〜20分ランダムにズラす
+          if [ "${GITHUB_EVENT_NAME}" != "workflow_dispatch" ]; then
+            JITTER=$((RANDOM % 1200))
+            echo "Jitter sleep: ${JITTER}s"
+            sleep "$JITTER"
+          fi
+
+          # 1. 前回までの古いダミーを掃除（時間差削除）
+          echo "1. Delete previous rows"
+          curl -sS -o /dev/null -w "DELETE Status: %{http_code}\n" \
+            -X DELETE "${SUPABASE_URL}/rest/v1/keepalive_log?id=like.ka_*" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}"
+
+          # 2. 今回は1〜3行をランダムIDで追加
+          COUNT=$(( (RANDOM % 3) + 1 ))
+          PAYLOAD="["
+          for i in $(seq 1 "$COUNT"); do
+            UID="ka_${GITHUB_RUN_ID}_${i}_${RANDOM}"
+            [ "$i" -gt 1 ] && PAYLOAD="${PAYLOAD},"
+            PAYLOAD="${PAYLOAD}{\"id\":\"${UID}\",\"note\":\"ping_${i}\"}"
+          done
+          PAYLOAD="${PAYLOAD}]"
+
+          echo "2. Insert ${COUNT} rows into keepalive_log"
           curl -sS -o /dev/null -w "POST Status: %{http_code}\n" \
-            -X POST "${SUPABASE_URL}/rest/v1/bass_records" \
+            -X POST "${SUPABASE_URL}/rest/v1/keepalive_log" \
             -H "apikey: ${SUPABASE_KEY}" \
             -H "Authorization: Bearer ${SUPABASE_KEY}" \
             -H "Content-Type: application/json" \
             -H "Prefer: return=minimal" \
-            -d "[
-              {\"id\":\"keepalive_1\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_1\",\"memo\":\"auto ping 1\"},
-              {\"id\":\"keepalive_2\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_2\",\"memo\":\"auto ping 2\"},
-              {\"id\":\"keepalive_3\",\"record_date\":\"${NOW}\",\"spot\":\"KEEPALIVE_DUMMY_3\",\"memo\":\"auto ping 3\"}
-            ]"
+            -d "$PAYLOAD"
 
-          sleep 2
+          sleep 3
 
-          echo "2. データを読み取り (GET)"
+          # 3. 読み取り確認
+          echo "3. Read keepalive_log"
           curl -sS -o /dev/null -w "GET Status: %{http_code}\n" \
-            "${SUPABASE_URL}/rest/v1/bass_records?select=id,record_date&limit=5" \
-            -H "apikey: ${SUPABASE_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_KEY}"
-
-          sleep 2
-
-          echo "3. 3行のダミーデータを削除 (DELETE)"
-          curl -sS -o /dev/null -w "DELETE Status: %{http_code}\n" \
-            -X DELETE "${SUPABASE_URL}/rest/v1/bass_records?id=in.(keepalive_1,keepalive_2,keepalive_3)" \
+            "${SUPABASE_URL}/rest/v1/keepalive_log?select=id,created_at&limit=5" \
             -H "apikey: ${SUPABASE_KEY}" \
             -H "Authorization: Bearer ${SUPABASE_KEY}"
