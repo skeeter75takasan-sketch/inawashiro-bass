@@ -14,23 +14,21 @@ jobs:
       - name: Staggered keepalive on dedicated table
         run: |
           SUPABASE_URL="https://ffozgqnsxyoyywlivfdx.supabase.co"
-          SUPABASE_KEY="sb_publishable_s4rAV48ZJ8VJ8EuMf6BBsg_NbqNzDJP"
+          SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmb3pncW5zeHlveXl3bGl2ZmR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODE5NjcsImV4cCI6MjExMjU1Nzk2N30.a0TeYp02LHqHK_tXLp6FcXcHDzIak6mOF43fV-lEkR4"
 
-          # 手動テスト時は待たない。自動実行時は 0〜20分ランダムにズラす
           if [ "${GITHUB_EVENT_NAME}" != "workflow_dispatch" ]; then
             JITTER=$((RANDOM % 1200))
             echo "Jitter sleep: ${JITTER}s"
             sleep "$JITTER"
           fi
 
-          # 1. 前回までの古いダミーを掃除（時間差削除）
           echo "1. Delete previous rows"
           DEL_STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
             -X DELETE "${SUPABASE_URL}/rest/v1/keepalive_log?id=like.ka_*" \
-            -H "apikey: ${SUPABASE_KEY}")
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}")
           echo "DELETE Status: ${DEL_STATUS}"
 
-          # 2. 今回は1〜3行をランダムIDで追加
           COUNT=$(( (RANDOM % 3) + 1 ))
           PAYLOAD="["
           for i in $(seq 1 "$COUNT"); do
@@ -44,6 +42,7 @@ jobs:
           POST_STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
             -X POST "${SUPABASE_URL}/rest/v1/keepalive_log" \
             -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
             -H "Content-Type: application/json" \
             -H "Prefer: return=minimal" \
             -d "$PAYLOAD")
@@ -51,14 +50,13 @@ jobs:
 
           sleep 3
 
-          # 3. 読み取り確認
           echo "3. Read keepalive_log"
           GET_STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
             "${SUPABASE_URL}/rest/v1/keepalive_log?select=id,created_at&limit=5" \
-            -H "apikey: ${SUPABASE_KEY}")
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}")
           echo "GET Status: ${GET_STATUS}"
 
-          # どれかが 2xx 以外ならワークフローを赤バツ（失敗）にする
           case "$DEL_STATUS" in 2*) ;; *) exit 1 ;; esac
           case "$POST_STATUS" in 2*) ;; *) exit 1 ;; esac
           case "$GET_STATUS" in 2*) ;; *) exit 1 ;; esac
